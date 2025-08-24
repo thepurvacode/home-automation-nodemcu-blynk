@@ -1,0 +1,96 @@
+// Uncomment this line to enable debug prints
+#define DEBUG_PRINT Serial
+
+// Pin definitions for push buttons
+#define button1_pin 26
+#define button2_pin 25
+#define button3_pin 33
+#define button4_pin 32
+
+// Pin definitions for relays (Active HIGH)
+#define relay1_pin 13
+#define relay2_pin 12
+#define relay3_pin 14
+#define relay4_pin 27
+
+// Relay states (LOW = OFF, HIGH = ON for active HIGH relays)
+int relay1_state = LOW;
+int relay2_state = LOW;
+int relay3_state = LOW;
+int relay4_state = LOW;
+
+void setup() {
+  DEBUG_PRINT.begin(115200);
+
+  // Configure button pins as inputs with pull-up resistors
+  pinMode(button1_pin, INPUT_PULLUP);
+  pinMode(button2_pin, INPUT_PULLUP);
+  pinMode(button3_pin, INPUT_PULLUP);
+  pinMode(button4_pin, INPUT_PULLUP);
+
+  // Configure relay pins as outputs
+  pinMode(relay1_pin, OUTPUT);
+  pinMode(relay2_pin, OUTPUT);
+  pinMode(relay3_pin, OUTPUT);
+  pinMode(relay4_pin, OUTPUT);
+
+  // Initialize all relays to OFF state (LOW for active HIGH relays)
+  digitalWrite(relay1_pin, relay1_state);
+  digitalWrite(relay2_pin, relay2_state);
+  digitalWrite(relay3_pin, relay3_state);
+  digitalWrite(relay4_pin, relay4_state);
+}
+
+void loop() {
+  listen_push_buttons();
+}
+
+// Detect button presses and toggle corresponding relay
+void listen_push_buttons() {
+  if (digitalRead(button1_pin) == LOW) {
+    delay(200);  // Debounce delay
+    control_relay(1);
+  } else if (digitalRead(button2_pin) == LOW) {
+    delay(200);
+    control_relay(2);
+  } else if (digitalRead(button3_pin) == LOW) {
+    delay(200);
+    control_relay(3);
+  } else if (digitalRead(button4_pin) == LOW) {
+    delay(200);
+    control_relay(4);
+  }
+}
+
+// Toggle relay state and update output pin
+void control_relay(int relay) {
+  switch (relay) {
+    case 1:
+      relay1_state = (relay1_state == HIGH) ? LOW : HIGH;
+      digitalWrite(relay1_pin, relay1_state);
+      DEBUG_PRINT.print("Relay 1 is ");
+      DEBUG_PRINT.println(relay1_state == HIGH ? "ON" : "OFF");
+      break;
+
+    case 2:
+      relay2_state = (relay2_state == HIGH) ? LOW : HIGH;
+      digitalWrite(relay2_pin, relay2_state);
+      DEBUG_PRINT.print("Relay 2 is ");
+      DEBUG_PRINT.println(relay2_state == HIGH ? "ON" : "OFF");
+      break;
+
+    case 3:
+      relay3_state = (relay3_state == HIGH) ? LOW : HIGH;
+      digitalWrite(relay3_pin, relay3_state);
+      DEBUG_PRINT.print("Relay 3 is ");
+      DEBUG_PRINT.println(relay3_state == HIGH ? "ON" : "OFF");
+      break;
+
+    case 4:
+      relay4_state = (relay4_state == HIGH) ? LOW : HIGH;
+      digitalWrite(relay4_pin, relay4_state);
+      DEBUG_PRINT.print("Relay 4 is ");
+      DEBUG_PRINT.println(relay4_state == HIGH ? "ON" : "OFF");
+      break;
+  }
+}
